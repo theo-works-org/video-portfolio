@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theo Works | Video Portfolio: Ads, Company Intros &amp; Films</title>
+<meta name="description" content="Theo Works video portfolio: ads, company intros, company info and brand films, playable right on the page.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e60012; --red2:#ff3b47; --bg:#0a0a0b; --bg2:#111114; --card:#16161a; --line:rgba(255,255,255,.09);
+  --text:#f3f3f5; --muted:#9a9aa6;
+  --head:'Oswald','Arial Narrow',Impact,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{max-width:100%}
+.wrap{width:min(1200px,92%);margin:0 auto}
+::selection{background:var(--red);color:#fff}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.ld-inner{text-align:center;width:min(320px,70%)}
+.ld-logo{font-family:var(--head);font-size:2rem;letter-spacing:.2em;text-transform:uppercase}
+.ld-logo b{color:var(--red)}
+.ld-bar{height:3px;background:var(--line);margin:18px 0 10px;border-radius:3px;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red2));transition:width .15s}
+.ld-pct{font-family:var(--head);color:var(--muted);letter-spacing:.2em;font-size:.85rem}
+
+/* progress + cursor */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--red2));z-index:200}
+#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:300;border-radius:50%;opacity:0;transition:opacity .3s}
+#cur{width:8px;height:8px;background:var(--red);margin:-4px 0 0 -4px}
+#cur2{width:38px;height:38px;border:1.5px solid rgba(255,255,255,.5);margin:-19px 0 0 -19px;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
+#cur2.hov{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(230,0,18,.18);border-color:var(--red)}
+@media (hover:none){#cur,#cur2{display:none}}
+
+/* nav */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.sc{background:rgba(10,10,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--head);font-size:1.45rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.logo b{color:var(--red)}
+.links{display:flex;gap:30px;font-size:.92rem;color:var(--muted)}
+.links a{position:relative;transition:color .2s}
+.links a:hover,.links a.act{color:#fff}
+.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:width .3s}
+.links a:hover::after,.links a.act::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .3s,background .3s;will-change:transform}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 8px 30px -8px rgba(230,0,18,.7)}
+.btn.red:hover{box-shadow:0 12px 40px -6px rgba(230,0,18,.95);background:var(--red2)}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn.ghost:hover{border-color:#fff}
+.nav-cta{padding:10px 20px;font-size:.85rem}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+#speed{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(60% 50% at 75% 40%,rgba(230,0,18,.22),transparent 70%),radial-gradient(50% 40% at 10% 100%,rgba(230,0,18,.12),transparent 70%),linear-gradient(180deg,transparent 60%,var(--bg))}
+.hero-in{padding:120px 0 90px;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--red)}
+h1{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:.92;font-size:clamp(3.4rem,10.5vw,9rem);letter-spacing:-.01em}
+h1 .ln{display:block;overflow:hidden}
+h1 .ln span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+body.ready h1 .ln span{transform:none}
+h1 .ln:nth-child(2) span{transition-delay:.12s}
+h1 .out{-webkit-text-stroke:2px #fff;color:transparent}
+h1 .red{color:var(--red)}
+.hero p.lead{max-width:520px;color:var(--muted);font-size:1.1rem;margin:26px 0 34px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{position:relative;justify-self:center;width:min(320px,80%);aspect-ratio:9/16;border-radius:28px;background:linear-gradient(160deg,#25252b,#0e0e11);border:1px solid var(--line);
+  box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 80px -20px rgba(230,0,18,.5);display:grid;place-items:center;overflow:hidden;cursor:pointer;transform-style:preserve-3d;transition:box-shadow .3s}
+.hero-card .big{font-family:var(--head);font-size:9rem;font-weight:700;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.18);line-height:1}
+.hero-card .play{position:absolute;width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(230,0,18,.6);animation:pulse 2.2s infinite}
+.hero-card .play svg{width:30px;margin-left:4px}
+.hero-card .tag{position:absolute;left:18px;bottom:18px;font-family:var(--head);letter-spacing:.2em;text-transform:uppercase;font-size:.9rem}
+.hero-card .tag small{display:block;color:var(--muted);font-family:var(--body);letter-spacing:.05em;text-transform:none;font-size:.78rem}
+.hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.1) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 28px rgba(230,0,18,0)}100%{box-shadow:0 0 0 0 rgba(230,0,18,0)}}
+@keyframes shine{50%,100%{transform:translateX(120%)}}
+.scroll-ind{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.scroll-ind i{width:1.5px;height:44px;background:linear-gradient(var(--red),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0;transform:rotate(-1.2deg);margin:0;width:100%;position:relative;z-index:2}
+.marq-t{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marq span{font-family:var(--head);font-size:clamp(1.4rem,3vw,2.4rem);text-transform:uppercase;letter-spacing:.08em;padding:0 28px;white-space:nowrap}
+.marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.marq span::after{content:"✦";color:var(--red);margin-left:56px;font-size:.7em;-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.sec-h{margin-bottom:50px;max-width:720px}
+.sec-h .k{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:12px;font-weight:600}
+.sec-h h2{font-family:var(--head);font-size:clamp(2.2rem,5.5vw,4rem);text-transform:uppercase;line-height:1;font-weight:700}
+.sec-h p{color:var(--muted);margin-top:16px;font-size:1.05rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--bg2);padding:36px 24px;text-align:center}
+.stat b{display:block;font-family:var(--head);font-size:clamp(2.4rem,5vw,3.8rem);color:#fff;line-height:1}
+.stat b em{font-style:normal;color:var(--red)}
+.stat span{color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* featured */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.phone{position:relative;width:min(340px,100%);margin:0 auto;border-radius:38px;padding:11px;background:#1d1d22;border:1px solid var(--line);box-shadow:0 40px 90px -25px rgba(0,0,0,.9),0 0 90px -30px rgba(230,0,18,.55)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#000;border-radius:20px;z-index:3}
+.screen{border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/17;position:relative}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 35%,#2b2b32,#0b0b0d);cursor:pointer}
+.ph .play{width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 14px;animation:pulse 2.2s infinite}
+.ph .play svg{width:26px;margin-left:4px}
+.ph small{color:var(--muted);display:block}
+.feat-t .k{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:12px}
+.feat-t h3{font-family:var(--head);font-size:clamp(2rem,4.5vw,3.4rem);text-transform:uppercase;line-height:1;margin-bottom:16px}
+.feat-t p{color:var(--muted);margin-bottom:26px}
+.sel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.sel button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);font-family:var(--head);font-size:1rem;transition:.25s}
+.sel button:hover{border-color:#fff}
+.sel button.on{background:var(--red);border-color:var(--red)}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 18px}
+.facts div{background:var(--bg2);padding:14px 16px}
+.facts dt{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.facts dd{font-family:var(--head);font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--muted)}
+.auto{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted)}
+.auto button{padding:6px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:.8rem}
+.auto button.off{background:#333;color:#bbb}
+.live{position:absolute;top:14px;left:14px;z-index:3;background:var(--red);padding:3px 10px;border-radius:999px;font-size:.65rem;letter-spacing:.2em;font-weight:700;pointer-events:none}
+.meta p{color:var(--muted);font-size:.85rem;line-height:1.5;margin:0 0 14px}
+.vscreen{aspect-ratio:9/16}
+.vscreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;cursor:pointer}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2);z-index:3}
+.vbar i{display:block;height:100%;width:0;background:var(--red)}
+.vsound{position:absolute;left:14px;bottom:18px;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);font-size:.78rem;font-weight:600;border:1px solid rgba(255,255,255,.2)}
+.vsound:hover{background:var(--red);border-color:var(--red)}
+.host{display:flex;gap:18px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);margin:0 0 22px}
+.avatar{flex:none;width:68px;height:68px;border-radius:50%;background:conic-gradient(from 200deg,var(--red),#7a000a,var(--red));display:grid;place-items:center;font-family:var(--head);font-size:1.7rem;box-shadow:0 0 0 4px rgba(230,0,18,.18)}
+.host .k2{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:600}
+.host h4{font-family:var(--head);font-size:1.5rem;text-transform:uppercase;letter-spacing:.04em;line-height:1.15;margin:2px 0 2px}
+.host .role{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.host p{color:var(--muted);font-size:.95rem;margin:0}
+.moments{list-style:none;display:grid;gap:10px;margin:0 0 26px;padding:0}
+.moments li{display:flex;gap:14px;align-items:baseline;color:var(--muted);font-size:.95rem}
+.moments b{flex:none;font-family:var(--head);color:#fff;letter-spacing:.08em;min-width:48px}
+@media(max-width:860px){.host{flex-direction:column}}
+.li{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-top:70px;padding:30px;border:1px solid var(--line);border-radius:28px;background:var(--bg2)}
+.li h4{font-family:var(--head);font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;line-height:1.1;margin:4px 0 12px}
+.li p{color:var(--muted);margin-bottom:20px}
+.li .k2{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:600}
+.li-box{position:relative;min-height:300px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 30%,#2b2b32,#0b0b0d)}
+.li-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:2}
+.li-box.has{min-height:560px}
+.li-prev{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;color:#fff}
+.li-prev b{font-family:var(--head);letter-spacing:.15em;text-transform:uppercase}
+.li-prev small{color:var(--muted)}
+@media(max-width:860px){.li{grid-template-columns:1fr;padding:20px;margin-top:50px}}
+footer{padding:60px 0 calc(110px + env(safe-area-inset-bottom,0px))}
+.fgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;margin-bottom:34px}
+.fbrand b{display:block;font-family:var(--head);font-size:1.6rem;letter-spacing:.18em;color:#fff;margin-bottom:8px}
+.fbrand p{color:var(--muted);max-width:420px;margin-bottom:14px}
+.fbrand a{display:block;color:#fff;padding:3px 0;word-break:break-all}
+.fbrand a:hover{color:var(--red2)}
+.fsoc h6{font-family:var(--head);font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 0 14px;font-weight:600}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.socials a{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:#fff;font-size:.88rem;font-weight:600;transition:.25s}
+.socials a:hover{background:var(--red);border-color:var(--red);transform:translateY(-3px)}
+.socials svg{width:20px;height:20px;flex:none}
+.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.socials{grid-template-columns:repeat(2,1fr)}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.filters:empty{display:none}
+.filters button{padding:9px 18px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--muted);transition:.25s;min-height:40px}
+.filters button:hover{color:#fff;border-color:#fff}
+.filters button.on{background:var(--red);border-color:var(--red);color:#fff}
+.card.hide{display:none}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{position:relative;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .3s,box-shadow .4s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(230,0,18,.7);box-shadow:0 30px 60px -25px rgba(230,0,18,.45)}
+.thumb{position:relative;aspect-ratio:9/14;background:radial-gradient(circle at 30% 20%,#34343c,#0d0d10 70%);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.thumb::before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,transparent 0 28px,rgba(230,0,18,.07) 28px 30px);transition:transform .8s}
+.card:hover .thumb::before{transform:translateX(60px)}
+.thumb .no{font-family:var(--head);font-size:7rem;font-weight:700;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.2);line-height:1;transition:.4s}
+.card:hover .thumb .no{-webkit-text-stroke-color:var(--red);transform:scale(1.08)}
+.thumb .pl{position:absolute;width:64px;height:64px;border-radius:50%;background:rgba(230,0,18,.95);display:grid;place-items:center;transform:scale(.7);opacity:0;transition:.35s}
+.thumb .pl svg{width:22px;margin-left:3px}
+.card:hover .pl,.card:focus-within .pl{transform:scale(1);opacity:1}
+@media (hover:none){.thumb .pl{opacity:1;transform:scale(.85)}}
+.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:2}
+.meta{padding:18px 20px 20px}
+.meta small{color:var(--red);letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;font-weight:600}
+.meta h4{font-family:var(--head);font-size:1.35rem;text-transform:uppercase;letter-spacing:.03em;margin:4px 0 12px;line-height:1.15}
+.acts{display:flex;gap:10px}
+.acts button,.acts a{flex:1;text-align:center;padding:10px;border-radius:12px;border:1px solid var(--line);font-size:.82rem;font-weight:600;transition:.25s}
+.acts button:hover,.acts a:hover{background:#fff;color:#000;border-color:#fff}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:400;background:rgba(5,5,6,.92);backdrop-filter:blur(10px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.35s;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#modal.open{opacity:1;visibility:visible}
+.m-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4%;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.m-title{font-family:var(--head);letter-spacing:.1em;text-transform:uppercase;font-size:1.05rem}
+.m-title small{color:var(--muted);margin-left:8px;font-family:var(--body);letter-spacing:0;text-transform:none}
+.dev{display:flex;gap:6px;background:var(--bg2);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.dev button{padding:7px 16px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.dev button.on{background:var(--red);color:#fff}
+.m-close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1.2rem}
+.m-close:hover{background:var(--red);border-color:var(--red)}
+.m-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 4%;min-height:0}
+.m-frame{height:100%;max-height:100%;width:var(--w,380px);max-width:100%;transition:width .45s cubic-bezier(.2,.8,.2,1);border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 90px -20px rgba(230,0,18,.45)}
+.m-frame iframe{width:100%;height:100%;border:0}
+.nv{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:1.3rem;flex:none;transition:.25s}
+.nv:hover{background:var(--red);border-color:var(--red)}
+.m-foot{text-align:center;padding:0 4% 14px;color:var(--muted);font-size:.8rem}
+.m-foot a{color:#fff;text-decoration:underline}
+@media(max-width:700px){.nv{position:absolute;bottom:60px;z-index:2}.nv.p{left:6%}.nv.n{right:6%}.m-stage{padding-bottom:70px}.dev{display:none}}
+
+/* about / timeline */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.about p{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+.feats{display:grid;gap:14px}
+.f{display:flex;gap:16px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);transition:.3s}
+.f:hover{border-color:var(--red);transform:translateX(6px)}
+.f i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(230,0,18,.14);color:var(--red);display:grid;place-items:center;font-style:normal;font-family:var(--head);font-size:1.2rem}
+.f h5{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem}
+.f span{color:var(--muted);font-size:.9rem}
+
+/* contact */
+.cta{position:relative;text-align:center;border:1px solid var(--line);border-radius:32px;padding:80px 6%;background:radial-gradient(60% 100% at 50% 0,rgba(230,0,18,.25),transparent 70%),var(--bg2);overflow:hidden}
+.cta h2{font-family:var(--head);font-size:clamp(2.4rem,7vw,5.5rem);text-transform:uppercase;line-height:.95;margin-bottom:22px}
+.cta h2 em{font-style:normal;color:var(--red)}
+.cta p{color:var(--muted);max-width:540px;margin:0 auto 32px}
+footer{padding:40px 0 calc(110px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.ft a:hover{color:#fff}
+
+/* mobile bottom nav */
+.bnav{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:150;background:rgba(20,20,24,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:6px;gap:2px}
+.bnav a{white-space:nowrap;padding:10px 14px;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--muted);transition:.25s}
+.bnav a.act{background:var(--red);color:#fff}
+#top{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:var(--red);z-index:140;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s;font-size:1.1rem}
+#top.show{opacity:1;visibility:visible;transform:none}
+@media(min-width:861px){#top{bottom:28px}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .links,.nav-cta{display:none}
+  .bnav{display:flex}
+  .hero-in,.feat,.about{grid-template-columns:1fr}
+  .hero-in{padding-top:110px;text-align:left}
+  .hero-card{width:min(240px,62%);justify-self:start}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section{padding:80px 0}
+  .scroll-ind{display:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .meta{padding:14px}.meta h4{font-size:1.1rem}
+  .thumb .no{font-size:5rem}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.thumb{aspect-ratio:9/13}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}h1 .ln span{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ld-inner"><div class="ld-logo">Theo <b>Works</b></div><div class="ld-bar"><i id="ldb"></i></div><div class="ld-pct" id="ldp">0%</div></div></div>
+<div id="prog"></div><div id="cur"></div><div id="cur2"></div>
+
+<nav id="nav"><div class="wrap nav-in">
+  <a href="#home" class="logo">Theo<b>Works</b></a>
+  <div class="links"><a href="#home" data-s="home">Home</a><a href="#featured" data-s="featured">Featured</a><a href="#adfilm" data-s="adfilm">Ad film</a><a href="#reels" data-s="reels">Reels</a><a href="#about" data-s="about">About</a><a href="#contact" data-s="contact">Contact</a></div>
+  <a href="#contact" class="btn red nav-cta mag">Start a project</a>
+</div></nav>
+
+<header class="hero" id="home">
+  <canvas id="speed"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow">Theo Works · Video portfolio</div>
+      <h1><span class="ln"><span>Theo Works</span></span><span class="ln"><span class="out">In motion<span class="red">.</span></span></span></h1>
+      <p class="lead">Ads, company intros, company info and brand films by Theo Works. Stop scrolling and the reel in front of you starts playing.</p>
+      <div class="hero-btns"><a href="#reels" class="btn red mag">Watch the reels →</a><a href="#about" class="btn ghost mag">About Theo Works</a></div>
+    </div>
+    <div class="hero-card" id="heroCard" data-open="0" tabindex="0" role="button" aria-label="Play the first reel">
+      <div class="big">01</div>
+      <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></div>
+      <div class="tag">Theo Works<small>Tap to play reel 01</small></div>
+    </div>
+  </div>
+  <div class="scroll-ind">Scroll<i></i></div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="marq-t" id="mq"></div></div>
+
+<section><div class="wrap">
+  <div class="stats rv">
+    <div class="stat"><b data-c="7">0</b><span>Reels</span></div>
+    <div class="stat"><b data-c="1">0</b><span>Series</span></div>
+    <div class="stat"><b>9:16</b><span>Vertical</span></div>
+    <div class="stat"><b data-c="1">0</b><span>Studio</span></div>
+  </div>
+</div></section>
+
+<section id="featured" style="padding-top:30px"><div class="wrap">
+  <div class="sec-h rv"><div class="k">Featured</div><h2>Reel by reel</h2><p>Pick a number and the phone switches reels. The reel loads by itself when you stop scrolling here.</p></div>
+  <div class="feat">
+    <div class="phone rv"><div class="screen" id="fscreen"></div></div>
+    <div class="feat-t rv">
+      <div class="k" id="fk">Reel 01</div>
+      <h3 id="ft">Title</h3>
+      <p id="fd">Description</p>
+      <dl class="facts"><div><dt>Category</dt><dd id="fcat">Reel</dd></div><div><dt>Produced by</dt><dd>Theo Works</dd></div><div><dt>Format</dt><dd>Vertical 9:16 reel</dd></div><div><dt>Platform</dt><dd>Instagram</dd></div></dl>
+      <div class="chips"><span>Short-form video</span><span>Instagram Reels</span><span>Theo Works</span></div>
+      <div class="sel" id="fsel"></div>
+      <div class="hero-btns"><button class="btn red mag" id="fth">Open in theater ⤢</button><a class="btn ghost mag" id="fig" target="_blank" rel="noopener">Open on Instagram ↗</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="adfilm"><div class="wrap">
+  <div class="sec-h rv"><div class="k">Ads · Client ad film No. 1</div><h2>Bhagawan Cards</h2><p>A 27-second vertical ad filmed inside the Bhagawan Cards showroom. It plays muted on its own when you stop scrolling here; tap Sound to hear it.</p></div>
+  <div class="feat">
+    <div class="phone rv"><div class="screen vscreen" id="vscreen">
+      <video id="adv" src="media/bhagawan-cards-ad.mp4" poster="media/bhagawan-cards-poster.jpg" muted loop playsinline preload="metadata"></video>
+      <button class="vsound" id="vsound" type="button">🔇 Sound off</button><div class="vbar"><i id="vbar"></i></div>
+    </div></div>
+    <div class="feat-t rv">
+      <div class="host">
+        <div class="avatar" id="hostAv">H</div>
+        <div><div class="k2">Meet your host</div><h4 id="hostName">Your host</h4><div class="role">Presenter · Bhagawan Cards ad film</div>
+        <p>A friendly face leads you through the Bhagawan Cards showroom, speaking straight to the camera as she walks past shelves of wedding and invitation cards.</p></div>
+      </div>
+      <ul class="moments">
+        <li><b>0:00</b><span>Steps into the showroom and starts the tour.</span></li>
+        <li><b>0:07</b><span>Shows a red jute gift bag from the range.</span></li>
+        <li><b>0:14</b><span>Holds up a gold-foil invitation card.</span></li>
+        <li><b>0:26</b><span>Closes on the Bhagawan Cards logo.</span></li>
+      </ul>
+      <dl class="facts"><div><dt>Client</dt><dd>Bhagawan Cards</dd></div><div><dt>Category</dt><dd>Wedding &amp; invitation cards</dd></div><div><dt>Format</dt><dd>Vertical 9:16 ad</dd></div><div><dt>Length</dt><dd>0:27</dd></div></dl>
+      <div class="chips"><span>Ad film</span><span>Retail</span><span>Presenter-led</span><span>Instagram-ready</span></div>
+    </div>
+  </div>
+  <div class="li rv">
+    <div class="li-info">
+      <div class="k2">Also on LinkedIn</div>
+      <h4>Bhagawan Cards on LinkedIn</h4>
+      <p>The LinkedIn post for this client. It loads in the page when you scroll to it; if your browser or LinkedIn blocks the preview, use the button to open the post.</p>
+      <a class="btn red mag" id="liLink" href="https://lnkd.in/p/gJGu8Ds2" target="_blank" rel="noopener">Open the post on LinkedIn ↗</a>
+    </div>
+    <div class="li-box" id="liBox"><div class="li-prev"><svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h4v2c1-1.5 2.5-2.3 4.5-2.3 3 0 4 2 4 5V21h-4v-6c0-1.5-.5-2.5-2-2.5S14 13.5 14 15v6h-4z"/></svg><b>LinkedIn post</b><small>Preview loads when you scroll here</small></div></div>
+  </div>
+</div></section>
+
+<section id="reels" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-h rv"><div class="k">The full collection</div><h2>All 7 reels</h2><p>Scroll down and stop: the reel nearest the middle of your screen loads and plays automatically. Open Theater to preview any reel at phone, tablet or desktop width.</p><div class="auto">Auto-play on scroll <button id="autoBtn">On</button></div>
+  <div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div class="rv"><div class="sec-h" style="margin-bottom:24px"><div class="k">About Theo Works</div><h2>We create what businesses imagine.</h2></div>
+    <p>Theo Works designs and develops digital experiences: business websites, e-commerce platforms, AI experiences, interactive invitations, web applications and creative digital solutions.</p>
+    <p>This page shows Theo Works video work, sorted into ads, company intros, company info and more. Each reel is embedded straight from Instagram, so views and likes still count toward the original posts.</p>
+  </div>
+  <div class="feats">
+    <div class="f rv"><i>01</i><div><h5>Websites &amp; e-commerce</h5><span>Business sites and online stores built to work.</span></div></div>
+    <div class="f rv"><i>02</i><div><h5>AI &amp; web apps</h5><span>Intelligent, interactive applications.</span></div></div>
+    <div class="f rv"><i>03</i><div><h5>Creative &amp; video</h5><span>Reels, invitations and motion experiences.</span></div></div>
+    <div class="f rv"><i>04</i><div><h5>Mobile first</h5><span>Everything works on phone, tablet and desktop.</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:20px"><div class="wrap">
+  <div class="cta rv"><h2>Your next project could be <em>ours</em>.</h2><p>Have an idea or a business requirement? Theo Works will turn it into a digital experience.</p>
+    <div class="hero-btns" style="justify-content:center"><a class="btn red mag" href="https://www.theo-works.com/" target="_blank" rel="noopener">Talk to Theo Works ↗</a><a class="btn ghost mag" href="https://theo-works-org.github.io/portfolio/" target="_blank" rel="noopener">Full portfolio</a></div></div>
+</div></section>
+
+<footer id="connect"><div class="wrap">
+  <div class="fgrid">
+    <div class="fbrand"><b>THEO WORKS</b><p>Business solutions, digital innovation and growth services: websites, apps, branding, AR/VR and digital marketing.</p>
+      <a href="mailto:theoworks.org@gmail.com">theoworks.org@gmail.com</a><a href="tel:+918870063826">+91 88700 63826</a><a href="https://www.theo-works.com/" target="_blank" rel="noopener">www.theo-works.com</a></div>
+    <div class="fsoc"><h6>Follow Theo Works</h6>
+      <div class="socials">
+        <a href="https://wa.me/918870063826?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5l1.2-1.4-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>WhatsApp</a>
+        <a href="https://www.instagram.com/theoworks_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a>
+        <a href="https://www.linkedin.com/in/theoworks/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h4v2c1-1.5 2.5-2.3 4.5-2.3 3 0 4 2 4 5V21h-4v-6c0-1.5-.5-2.5-2-2.5S14 13.5 14 15v6h-4z"/></svg>LinkedIn</a>
+        <a href="https://www.youtube.com/@theoworks24" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>YouTube</a>
+        <a href="https://www.facebook.com/joan.theo.75/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V7c0-.8.3-1 1-1h2.5V2H14.8C11.8 2 10 3.8 10 6.8v1.7H7v4h3V22h4v-9.5h3l.7-4z"/></svg>Facebook</a>
+        <a href="https://x.com/joantheo24" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 4h4l12 16h-4z"/><path d="M20 4l-6.6 7.6M4 20l6.6-7.6"/></svg>X (Twitter)</a>
+      </div></div>
+  </div>
+  <div class="fbot"><div>© 2026 Theo Works · Creating digital experiences that bring ideas to life.</div><div><a href="https://www.theo-works.com/" target="_blank" rel="noopener">theo-works.com</a> · <a href="https://theo-works-org.github.io/portfolio/" target="_blank" rel="noopener">Full portfolio</a></div></div>
+</div></footer>
+
+<div class="bnav" id="bnav"><a href="#home" data-s="home">Home</a><a href="#featured" data-s="featured">Reels</a><a href="#adfilm" data-s="adfilm">Ad film</a><a href="#contact" data-s="contact">Contact</a></div>
+<button id="top" aria-label="Back to top">↑</button>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Reel theater">
+  <div class="m-top">
+    <div class="m-title" id="mt">Reel</div>
+    <div class="dev" id="dev"><button data-w="380px" class="on">Phone</button><button data-w="640px">Tablet</button><button data-w="980px">Desktop</button></div>
+    <button class="m-close" id="mc" aria-label="Close">✕</button>
+  </div>
+  <div class="m-stage"><button class="nv p" id="mp" aria-label="Previous">‹</button><div class="m-frame" id="mf"></div><button class="nv n" id="mn" aria-label="Next">›</button></div>
+  <div class="m-foot">Blank or login prompt? <a id="mig" target="_blank" rel="noopener">Open on Instagram ↗</a></div>
+</div>
+
+<script>
+/* ===== EDIT YOUR REELS HERE: set cat, title and desc for each reel ===== */
+const CATS={ad:'Ads',intro:'Company Intro',info:'Company Info',video:'Company Video',collab:'Collab',trend:'Trending Content'};
+const REELS=[
+ // cat: ad | intro | info | video | collab | trend    title: the heading    desc: one or two lines about the reel
+ {code:"DS7rNLoEjTd",cat:"",title:"Reel 01",desc:""},
+ {code:"DgUy6WLyCmu",cat:"",title:"Reel 02",desc:""},
+ {code:"DghtiZAKhwv",cat:"",title:"Reel 03",desc:""},
+ {code:"DgkRHeGqwYy",cat:"",title:"Reel 04",desc:""},
+ {code:"DRj6qJ2kqb1",cat:"",title:"Reel 05",desc:""},
+ {code:"DPq0qAFEhnx",cat:"",title:"Reel 06",desc:""},
+ {code:"DRo_qPekju9",cat:"",title:"Reel 07",desc:""}
+];
+/* ========================================================================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const emb=c=>`https://www.instagram.com/reel/${c}/embed/`, ig=c=>`https://www.instagram.com/reel/${c}/`;
+const pad=n=>String(n+1).padStart(2,'0');
+const PLAY='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* loader */
+let p=0;const ldb=$('#ldb'),ldp=$('#ldp');
+const li=setInterval(()=>{p=Math.min(p+Math.random()*18,100);ldb.style.width=p+'%';ldp.textContent=Math.floor(p)+'%';if(p>=100){clearInterval(li);setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready')},250)}},110);
+setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready')},3500);
+
+/* marquee */
+$('#mq').innerHTML=Array(2).fill(['Theo Works','Video portfolio','Ads','Company films','Digital experiences'].map(t=>`<span>${t}</span>`).join('')).join('').repeat(2);
+
+/* grid */
+$('#grid').innerHTML=REELS.map((r,i)=>`<article class="card rv" data-i="${i}" data-cat="${r.cat||''}">
+ <div class="thumb" data-play="${i}" tabindex="0" role="button" aria-label="Play ${r.title}"><div class="no">${pad(i)}</div><div class="pl">${PLAY}</div></div>
+ <div class="meta"><small>${r.cat?CATS[r.cat]:'Reel '+pad(i)}</small><h4>${r.title}</h4>${r.desc?`<p>${r.desc}</p>`:''}<div class="acts"><button data-th="${i}">Theater</button><a href="${ig(r.code)}" target="_blank" rel="noopener">Instagram ↗</a></div></div></article>`).join('');
+/* category filters (only categories you actually use appear) */
+(function(){const used=[...new Set(REELS.map(r=>r.cat).filter(Boolean))];if(!used.length)return;
+ const f=$('#filters');f.innerHTML=['all',...used].map(k=>`<button data-k="${k}" class="${k==='all'?'on':''}">${k==='all'?'All':CATS[k]}</button>`).join('');
+ f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('#grid .card').forEach(c=>{const hide=b.dataset.k!=='all'&&c.dataset.cat!==b.dataset.k;c.classList.toggle('hide',hide);if(hide)$$('iframe,.live',c).forEach(x=>x.remove())});clearTimeout(st);st=setTimeout(settle,500)})})();
+function playInline(el){if($('iframe',el))return;const i=+el.dataset.play;const f=document.createElement('iframe');f.src=emb(REELS[i].code);f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;f.loading='lazy';f.title=REELS[i].title;el.appendChild(f)}
+$('#grid').addEventListener('click',e=>{const t=e.target.closest('[data-play]');if(t&&!e.target.closest('iframe'))playInline(t);const b=e.target.closest('[data-th]');if(b)openM(+b.dataset.th)});
+$('#grid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.play!==undefined){e.preventDefault();playInline(e.target)}});
+
+/* featured */
+let fi=0;
+$('#fsel').innerHTML=REELS.map((_,i)=>`<button data-f="${i}" aria-label="Reel ${pad(i)}">${pad(i)}</button>`).join('');
+function setF(i){fi=i;const r=REELS[i];$('#fk').textContent=(r.cat?CATS[r.cat]:'Theo Works reel')+' · '+pad(i);$('#fcat').textContent=r.cat?CATS[r.cat]:'Reel';$('#ft').textContent=r.title;$('#fd').textContent=r.desc||'Tap play to watch this reel.';$('#fig').href=ig(r.code);
+ $$('#fsel button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('#fscreen').innerHTML=`<div class="ph" id="fph"><div><div class="play">${PLAY}</div><b style="font-family:var(--head);letter-spacing:.15em;text-transform:uppercase">Play reel ${pad(i)}</b><small>Tap to load</small></div></div>`;
+ $('#fph').onclick=()=>{$('#fscreen').innerHTML=`<iframe src="${emb(r.code)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${r.title}"></iframe>`}}
+$('#fsel').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setF(+b.dataset.f)});
+$('#fth').onclick=()=>openM(fi);setF(0);
+
+/* hero card */
+const hc=$('#heroCard');const goHero=()=>{setF(0);openM(0)};hc.onclick=goHero;hc.onkeydown=e=>{if(e.key==='Enter')goHero()};
+
+/* modal */
+let mi=0;const modal=$('#modal');
+function openM(i){mi=(i+REELS.length)%REELS.length;const r=REELS[mi];$('#mt').innerHTML=`${r.cat?CATS[r.cat]:'Reel '+pad(mi)}<small>${r.title} · Theo Works</small>`;$('#mig').href=ig(r.code);
+ $('#mf').innerHTML=`<iframe src="${emb(r.code)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${r.title}"></iframe>`;
+ modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeM(){modal.classList.remove('open');document.body.style.overflow='';setTimeout(()=>$('#mf').innerHTML='',350)}
+$('#mc').onclick=closeM;$('#mp').onclick=()=>openM(mi-1);$('#mn').onclick=()=>openM(mi+1);
+modal.addEventListener('click',e=>{if(e.target.classList.contains('m-stage'))closeM()});
+addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowLeft')openM(mi-1);if(e.key==='ArrowRight')openM(mi+1)});
+$('#dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#dev button').forEach(x=>x.classList.toggle('on',x===b));$('#mf').style.setProperty('--w',b.dataset.w)});
+
+/* scroll: progress, nav, active, top */
+const secs=['home','featured','adfilm','reels','about','contact'].map(id=>document.getElementById(id));
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(y/h*100)+'%';
+ $('#nav').classList.toggle('sc',y>40);$('#top').classList.toggle('show',y>600);
+ let cur='home';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+ $$('[data-s]').forEach(a=>a.classList.toggle('act',a.dataset.s===cur));
+ if(!reduce&&y<innerHeight){const hi=$('.hero-in');hi.style.transform=`translateY(${y*.15}px)`;hi.style.opacity=1-y/(innerHeight*.9)}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#top').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;
+ setTimeout(()=>el.classList.add('in'),(+el.dataset.d||0));io.unobserve(el);
+ $$('[data-c]',el).forEach(c=>{const to=+c.dataset.c,suf=c.dataset.suf||'';const t0=performance.now();const step=t=>{const k=Math.min((t-t0)/1400,1);c.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(step)};reduce?c.textContent=to+suf:requestAnimationFrame(step)})}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.dataset.d=(i%4)*90;io.observe(el)});
+
+/* custom cursor */
+if(matchMedia('(hover:hover)').matches){let x=0,y=0,cx=0,cy=0;const c1=$('#cur'),c2=$('#cur2');
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;c1.style.opacity=c2.style.opacity=1;c1.style.transform=`translate(${x}px,${y}px)`});
+ (function loop(){cx+=(x-cx)*.15;cy+=(y-cy)*.15;c2.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+ document.addEventListener('mouseover',e=>c2.classList.toggle('hov',!!e.target.closest('a,button,[data-play],.hero-card,.ph')))}
+
+/* tilt + magnetic */
+if(matchMedia('(hover:hover)').matches&&!reduce){
+ $$('.card,.hero-card').forEach(el=>{el.addEventListener('mousemove',e=>{const b=el.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;el.style.transition='box-shadow .3s';el.style.transform=`perspective(900px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateY(-4px)`});
+  el.addEventListener('mouseleave',()=>{el.style.transition='transform .6s,box-shadow .3s';el.style.transform=''})});
+ $$('.mag').forEach(el=>{el.addEventListener('mousemove',e=>{const b=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-b.left-b.width/2)*.22}px,${(e.clientY-b.top-b.height/2)*.3}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')})}
+
+/* speed-lines canvas */
+(function(){const cv=$('#speed'),ctx=cv.getContext('2d');let W,H,L=[];const dpr=Math.min(devicePixelRatio||1,2);
+ function rs(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;const n=innerWidth<700?28:60;L=Array.from({length:n},()=>mk(true))}
+ function mk(i){return{x:Math.random()*W,y:Math.random()*H,l:(60+Math.random()*220)*dpr,s:(4+Math.random()*14)*dpr,a:.05+Math.random()*.25,w:(.6+Math.random()*1.6)*dpr,red:Math.random()<.3}}
+ rs();addEventListener('resize',rs);
+ function draw(){ctx.clearRect(0,0,W,H);L.forEach(o=>{o.x-=o.s;if(o.x+o.l<0){Object.assign(o,mk(),{x:W+Math.random()*200*dpr})}
+  const g=ctx.createLinearGradient(o.x,0,o.x+o.l,0);const c=o.red?'230,0,18':'255,255,255';g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(1,`rgba(${c},${o.a})`);
+  ctx.strokeStyle=g;ctx.lineWidth=o.w;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x+o.l,o.y);ctx.stroke()});
+  if(!reduce)requestAnimationFrame(draw)}
+ draw();if(reduce){}})();
+
+/* ad film controls */
+const HOST_NAME='Your host'; // <-- put the presenter's real name here
+$('#hostName').textContent=HOST_NAME;$('#hostAv').textContent=(HOST_NAME.trim()[0]||'H').toUpperCase();
+const adv0=$('#adv');
+adv0.addEventListener('timeupdate',()=>{$('#vbar').style.width=(adv0.currentTime/(adv0.duration||1)*100)+'%'});
+adv0.addEventListener('click',()=>adv0.paused?adv0.play().catch(()=>{}):adv0.pause());
+$('#vsound').onclick=()=>{adv0.muted=!adv0.muted;$('#vsound').textContent=adv0.muted?'🔇 Sound off':'🔊 Sound on';if(adv0.paused)adv0.play().catch(()=>{})};
+/* ===== auto-play when scrolling stops ===== */
+let autoOn=true,active=null,st;
+const fScreen=$('#fscreen');
+const LINKEDIN_POST='https://lnkd.in/p/gJGu8Ds2';
+/* To show the post inside the page: on LinkedIn open the post > ... > Embed this post, copy the iframe src (https://www.linkedin.com/embed/feed/update/urn:li:...) and paste it below */
+const LINKEDIN_EMBED='';
+const liBox=$('#liBox');
+const advid=$('#adv');
+const items=()=>[{key:'li',el:liBox,on:()=>{if(LINKEDIN_EMBED&&!$('iframe',liBox)){const f=document.createElement('iframe');f.src=LINKEDIN_EMBED;f.title='Bhagawan Cards on LinkedIn';f.allowFullscreen=true;f.loading='lazy';liBox.classList.add('has');liBox.appendChild(f)}},off:()=>{$$('iframe',liBox).forEach(x=>x.remove());liBox.classList.remove('has')},loaded:()=>!!$('iframe',liBox)},{key:'v',el:$('.vphone')||$('#vscreen').parentElement,on:()=>{advid.play().catch(()=>{})},off:()=>advid.pause(),loaded:()=>!advid.paused&&!advid.ended},{key:'f',el:$('.phone'),on:()=>{const ph=$('#fph');if(ph)ph.click()},off:()=>{if($('iframe',fScreen))setF(fi)},loaded:()=>!!$('iframe',fScreen)},
+ ...$$('#grid .thumb').map(t=>({key:t.dataset.play,el:t,on:()=>{playInline(t);if(!$('.live',t)){const l=document.createElement('div');l.className='live';l.textContent='LIVE';t.appendChild(l)}},off:()=>{$$('iframe,.live',t).forEach(x=>x.remove())},loaded:()=>!!$('iframe',t)}))];
+function settle(){
+  if(!autoOn||modal.classList.contains('open'))return;
+  const vh=innerHeight,mid=vh/2;let best=null,bs=-1;
+  const list=items();
+  list.forEach(it=>{const r=it.el.getBoundingClientRect();if(!r.height)return;const vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh);
+    if(vis<.6)return;const d=Math.abs((r.top+r.bottom)/2-mid);const sc=vis*1000-d;if(sc>bs){bs=sc;best=it}});
+  list.forEach(it=>{if(it!==best&&it.loaded())it.off()});
+  if(best&&!best.loaded()){best.on();active=best.key}
+  if(!best)active=null;
+}
+addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(settle,500)},{passive:true});
+addEventListener('resize',()=>{clearTimeout(st);st=setTimeout(settle,500)});
+$('#autoBtn').onclick=e=>{autoOn=!autoOn;e.target.textContent=autoOn?'On':'Off';e.target.classList.toggle('off',!autoOn);if(autoOn)settle();else items().forEach(it=>it.loaded()&&it.off())};
+setTimeout(settle,3800);
+</script>
+</body>
+</html>
